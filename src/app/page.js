@@ -218,7 +218,7 @@ export default function Home() {
             href="/register" 
             className="bg-white text-indigo-600 hover:bg-gray-100 px-6 sm:px-8 py-3 rounded-lg text-base sm:text-lg font-medium"
           >
-            Join Now - It's Free!
+            Join Now - It&apos;s Free!
           </Link>
         </div>
       </div>

@@ -422,7 +422,7 @@ export default function ChatPage() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-4">Exchange Not Found</h1>
-          <p className="text-gray-600 mb-4">The exchange you're looking for doesn't exist or you don't have access to it.</p>
+          <p className="text-gray-600 mb-4">The exchange you&apos;re looking for doesn&apos;t exist or you don&apos;t have access to it.</p>
           <Link href="/exchanges" className="text-indigo-600 hover:text-indigo-700">
             ← Back to Exchanges
           </Link>

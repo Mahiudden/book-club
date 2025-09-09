@@ -329,7 +329,7 @@ export default function Exchanges() {
                         {exchange.requestMessage && (
                           <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-xl border border-indigo-100">
                             <p className="text-sm text-gray-700 italic">
-                              "{exchange.requestMessage}"
+                              &ldquo;{exchange.requestMessage}&rdquo;
                             </p>
                           </div>
                         )}
