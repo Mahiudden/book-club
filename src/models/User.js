@@ -130,6 +130,36 @@ userSchema.methods.comparePassword = async function(candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
 
+// Calculate level based on points
+userSchema.methods.calculateLevel = function() {
+  const points = this.points || 0;
+  
+  if (points >= 1000) return 'Diamond';
+  if (points >= 500) return 'Platinum';
+  if (points >= 200) return 'Gold';
+  if (points >= 50) return 'Silver';
+  return 'Bronze';
+};
+
+// Update level before saving
+userSchema.pre('save', function(next) {
+  if (this.isModified('points')) {
+    this.level = this.calculateLevel();
+  }
+  next();
+});
+
+// Update level after any update operation
+userSchema.post(['findOneAndUpdate', 'updateOne', 'updateMany'], function(doc) {
+  if (doc && doc.points !== undefined) {
+    const newLevel = doc.calculateLevel();
+    if (doc.level !== newLevel) {
+      doc.level = newLevel;
+      doc.save().catch(err => console.error('Error updating level:', err));
+    }
+  }
+});
+
 // Remove password from JSON output
 userSchema.methods.toJSON = function() {
   const user = this.toObject();

@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-config';
 import { verifyToken } from '@/lib/auth';
+import { addPointsForRating, addPointsForFiveStarRating } from '@/lib/points-utils';
 
 export async function POST(request, { params }) {
   try {
@@ -82,6 +83,15 @@ export async function POST(request, { params }) {
 
     await userToRate.save();
 
+    // Add points for rating (only for new ratings, not updates) - 5 points
+    if (!existingRating) {
+      await addPointsForRating(raterId);
+    }
+
+    // Add bonus points for 5-star ratings - 10 points
+    if (rating === 5) {
+      await addPointsForFiveStarRating(id);
+    }
 
     return NextResponse.json({ 
       success: true, 

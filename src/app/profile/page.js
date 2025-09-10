@@ -242,6 +242,34 @@ export default function ProfilePage() {
       </nav>
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Stats Section */}
+        <div className="bg-white rounded-lg shadow mb-6">
+          <div className="px-6 py-4 border-b border-gray-200">
+            <h2 className="text-lg font-medium text-gray-900">Your Stats</h2>
+            <p className="text-sm text-gray-600">Track your progress and achievements.</p>
+          </div>
+          <div className="p-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-indigo-600">{user.points || 0}</div>
+                <div className="text-sm text-gray-600">Points</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-purple-600">{user.level || 'Bronze'}</div>
+                <div className="text-sm text-gray-600">Level</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600">{user.totalExchanges || 0}</div>
+                <div className="text-sm text-gray-600">Exchanges</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-yellow-600">{user.rating?.toFixed(1) || '5.0'}</div>
+                <div className="text-sm text-gray-600">Rating</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="bg-white rounded-lg shadow">
           <div className="px-6 py-4 border-b border-gray-200">
             <h2 className="text-lg font-medium text-gray-900">Profile Information</h2>

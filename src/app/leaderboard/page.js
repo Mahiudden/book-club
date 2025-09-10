@@ -2,10 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
+import { useSession } from 'next-auth/react';
 import Link from 'next/link';
+import Navbar from '@/components/Navbar';
 
 export default function Leaderboard() {
   const { user, loading, logout } = useAuth();
+  const { data: session } = useSession();
   const [leaderboard, setLeaderboard] = useState([]);
   const [loadingLeaderboard, setLoadingLeaderboard] = useState(true);
   const [activeTab, setActiveTab] = useState('points');
@@ -18,10 +21,10 @@ export default function Leaderboard() {
   ];
 
   useEffect(() => {
-    if (user) {
+    if (user || session) {
       fetchLeaderboard();
     }
-  }, [user, activeTab]);
+  }, [user, session, activeTab]);
 
   const fetchLeaderboard = async () => {
     try {
@@ -45,6 +48,15 @@ export default function Leaderboard() {
       case 2: return '🥈';
       case 3: return '🥉';
       default: return `#${rank}`;
+    }
+  };
+
+  const getRankStyle = (rank) => {
+    switch (rank) {
+      case 1: return 'text-yellow-600 font-bold text-3xl';
+      case 2: return 'text-gray-500 font-bold text-2xl';
+      case 3: return 'text-orange-600 font-bold text-2xl';
+      default: return 'text-gray-700 font-semibold text-lg';
     }
   };
 
@@ -80,7 +92,7 @@ export default function Leaderboard() {
     );
   }
 
-  if (!user) {
+  if (!user && !session) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -96,37 +108,7 @@ export default function Leaderboard() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Navigation */}
-      <nav className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
-            <div className="flex items-center">
-              <Link href="/" className="text-xl font-bold text-indigo-600">
-                Book Trading Club
-              </Link>
-            </div>
-            <div className="flex items-center space-x-4">
-              <Link href="/dashboard" className="text-gray-700 hover:text-indigo-600">
-                Dashboard
-              </Link>
-              <Link href="/books" className="text-gray-700 hover:text-indigo-600">
-                Browse Books
-              </Link>
-              <Link href="/exchanges" className="text-gray-700 hover:text-indigo-600">
-                Exchanges
-              </Link>
-              <Link href="/forum" className="text-gray-700 hover:text-indigo-600">
-                Forum
-              </Link>
-              <button
-                onClick={logout}
-                className="text-gray-700 hover:text-indigo-600"
-              >
-                Logout
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
@@ -134,6 +116,11 @@ export default function Leaderboard() {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">🏆 Leaderboard</h1>
           <p className="text-gray-600">See who&apos;s leading the book trading community</p>
           <p className="text-sm text-gray-500 mt-2">Total members: {totalUsers}</p>
+          <div className="mt-4 flex justify-center">
+            <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-semibold">
+              🥇 Top Performers 🥇
+            </div>
+          </div>
         </div>
 
         {/* Tabs */}
@@ -172,13 +159,13 @@ export default function Leaderboard() {
               {leaderboard.map((user, index) => (
                 <div
                   key={user._id}
-                  className={`px-6 py-4 flex items-center justify-between ${
-                    user._id === user._id ? 'bg-indigo-50' : ''
-                  }`}
+                  className={`px-6 py-4 flex items-center justify-between transition-all duration-200 hover:bg-gray-50 ${
+                    index < 3 ? 'bg-gradient-to-r from-yellow-50 to-orange-50 border-l-4 border-yellow-400' : ''
+                  } ${index === 0 ? 'bg-gradient-to-r from-yellow-100 to-orange-100' : ''}`}
                 >
                   <div className="flex items-center space-x-4">
                     <div className="flex-shrink-0">
-                      <span className="text-2xl font-bold text-gray-900">
+                      <span className={getRankStyle(user.rank)}>
                         {getRankIcon(user.rank)}
                       </span>
                     </div>
@@ -233,35 +220,62 @@ export default function Leaderboard() {
 
         {/* How to Earn Points */}
         <div className="mt-8 bg-white rounded-lg shadow p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">How to Earn Points</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">+10</span>
-                <span className="text-sm text-gray-600">Create a forum post</span>
+          <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">How to Earn Points</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                <span className="text-2xl font-bold text-green-600">+15</span>
+                <span className="text-sm font-medium text-gray-700">Add a book to your collection</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">+5</span>
-                <span className="text-sm text-gray-600">Reply to a forum post</span>
+              <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                <span className="text-2xl font-bold text-blue-600">+20</span>
+                <span className="text-sm font-medium text-gray-700">Complete an exchange</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">+20</span>
-                <span className="text-sm text-gray-600">Complete an exchange</span>
+              <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200">
+                <span className="text-2xl font-bold text-purple-600">+5</span>
+                <span className="text-sm font-medium text-gray-700">Give a rating to someone</span>
               </div>
             </div>
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">+15</span>
-                <span className="text-sm text-gray-600">Add a book to your collection</span>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                <span className="text-2xl font-bold text-yellow-600">+10</span>
+                <span className="text-sm font-medium text-gray-700">Receive a 5-star rating</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">+25</span>
-                <span className="text-sm text-gray-600">Receive a 5-star rating</span>
+              <div className="flex items-center justify-between p-3 bg-orange-50 rounded-lg border border-orange-200">
+                <span className="text-2xl font-bold text-orange-600">+10</span>
+                <span className="text-sm font-medium text-gray-700">Create a forum post</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <span className="text-green-500">+50</span>
-                <span className="text-sm text-gray-600">Reach 10 successful exchanges</span>
+              <div className="flex items-center justify-between p-3 bg-pink-50 rounded-lg border border-pink-200">
+                <span className="text-2xl font-bold text-pink-600">+5</span>
+                <span className="text-sm font-medium text-gray-700">Reply to a forum post</span>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Level System */}
+        <div className="mt-8 bg-white rounded-lg shadow p-6">
+          <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">Level System</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+              <div className="text-2xl mb-2">🥉</div>
+              <h4 className="font-bold text-orange-800">Bronze</h4>
+              <p className="text-sm text-orange-600">0 - 50 points</p>
+            </div>
+            <div className="text-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="text-2xl mb-2">🥈</div>
+              <h4 className="font-bold text-gray-800">Silver</h4>
+              <p className="text-sm text-gray-600">51 - 150 points</p>
+            </div>
+            <div className="text-center p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+              <div className="text-2xl mb-2">🥇</div>
+              <h4 className="font-bold text-yellow-800">Gold</h4>
+              <p className="text-sm text-yellow-600">151 - 300 points</p>
+            </div>
+            <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+              <div className="text-2xl mb-2">💎</div>
+              <h4 className="font-bold text-blue-800">Platinum</h4>
+              <p className="text-sm text-blue-600">300+ points</p>
             </div>
           </div>
         </div>

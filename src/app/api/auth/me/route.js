@@ -31,6 +31,8 @@ export async function GET(request) {
           profilePicture: user.profilePicture,
           rating: user.rating,
           totalExchanges: user.totalExchanges,
+          points: user.points || 0,
+          level: user.level || 'Bronze',
           isVerified: user.isVerified,
           lastActive: user.lastActive,
           books: user.books || [],
@@ -78,6 +80,8 @@ export async function GET(request) {
         profilePicture: user.profilePicture,
         rating: user.rating,
         totalExchanges: user.totalExchanges,
+        points: user.points || 0,
+        level: user.level || 'Bronze',
         isVerified: user.isVerified,
         lastActive: user.lastActive,
         books: user.books || []

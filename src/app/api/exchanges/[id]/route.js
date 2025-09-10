@@ -6,6 +6,7 @@ import Exchange from '@/models/Exchange';
 import Book from '@/models/Book';
 import User from '@/models/User';
 import Notification from '@/models/Notification';
+import { addPointsForExchange } from '@/lib/points-utils';
 
 export async function GET(request, { params }) {
   try {
@@ -295,6 +296,10 @@ export async function PUT(request, { params }) {
             exchangesCompleted: 1
           } 
         });
+
+        // Add points for completing exchange (20 points each)
+        await addPointsForExchange(exchange.requesterId);
+        await addPointsForExchange(exchange.ownerId);
         
         // Send email notifications for ownership transfer
         try {
@@ -363,6 +368,14 @@ export async function PUT(request, { params }) {
         const user = await User.findById(targetUserId);
         const newRating = user.ratingSum / user.totalRatings;
         await User.findByIdAndUpdate(targetUserId, { rating: newRating });
+        
+        // Add points for rating (5 points for giving rating)
+        await addPointsForRating(userId);
+        
+        // Add bonus points for 5-star ratings (10 points for receiving 5-star rating)
+        if (rating === 5) {
+          await addPointsForFiveStarRating(targetUserId);
+        }
         
         // Send email notification for rating
         try {

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import Forum from '@/models/Forum';
 import User from '@/models/User';
+import { awardPoints, POINT_REWARDS } from '@/lib/points';
 
 export async function GET(request) {
   try {
@@ -113,9 +114,7 @@ export async function POST(request) {
     await post.save();
 
     // Award points for creating a post
-    await User.findByIdAndUpdate(userId, {
-      $inc: { points: 10 }
-    });
+    await awardPoints(userId, POINT_REWARDS.CREATE_FORUM_POST, 'Creating a forum post');
 
     // Populate author data
     await post.populate('author', 'name profilePicture level points');

@@ -151,6 +151,12 @@ export default function Dashboard() {
               <div className="flex items-center space-x-2 bg-pink-50 backdrop-blur-sm rounded-full px-3 sm:px-4 py-2">
                 <span className="text-xs sm:text-sm text-gray-700">⭐ {user.rating?.toFixed(1) || '5.0'} Rating</span>
               </div>
+              <div className="flex items-center space-x-2 bg-yellow-50 backdrop-blur-sm rounded-full px-3 sm:px-4 py-2">
+                <span className="text-xs sm:text-sm text-gray-700">🏆 {user.points || 0} Points</span>
+              </div>
+               <div className="flex items-center space-x-2 bg-blue-50 backdrop-blur-sm rounded-full px-3 sm:px-4 py-2">
+                 <span className="text-xs sm:text-sm text-gray-700">🎖️ {user.level || 'Bronze'} Level</span>
+               </div>
             </div>
           </div>
         </div>
@@ -170,7 +176,7 @@ export default function Dashboard() {
                   </div>
                   <h2 className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Quick Actions</h2>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   <Link 
                     href="/add-book" 
                     className="group relative bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white px-4 sm:px-6 py-3 sm:py-4 rounded-2xl text-center font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-2xl overflow-hidden"
@@ -194,6 +200,19 @@ export default function Dashboard() {
                       <span className="text-sm sm:text-base">Browse Books</span>
                       <svg className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      </svg>
+                    </span>
+                  </Link>
+                  <Link 
+                    href="/leaderboard" 
+                    className="group relative bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white px-4 sm:px-6 py-3 sm:py-4 rounded-2xl text-center font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-2xl overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <span className="relative flex items-center justify-center space-x-2">
+                      <span className="text-lg sm:text-xl">🏆</span>
+                      <span className="text-sm sm:text-base">Leaderboard</span>
+                      <svg className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                       </svg>
                     </span>
                   </Link>

@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/auth-config';
 import connectDB from '@/lib/db';
 import Book from '@/models/Book';
 import User from '@/models/User';
+import { addPointsForBook } from '@/lib/points-utils';
 
 export async function GET(request) {
   try {
@@ -205,6 +206,9 @@ export async function POST(request) {
     await User.findByIdAndUpdate(userId, {
       $push: { books: book._id }
     });
+
+    // Add points for adding a book (15 points)
+    await addPointsForBook(userId);
 
     // Populate owner data
     await book.populate('ownerId', 'name location profilePicture rating');
