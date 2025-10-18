@@ -201,10 +201,6 @@ NEXT_PUBLIC_APP_URL=https://your-app.vercel.app
 4. Test thoroughly
 5. Submit a pull request
 
-## 📄 License
-
-This project is licensed under the MIT License.
-
 ## 🙏 Acknowledgments
 
 - Next.js team for the amazing framework
